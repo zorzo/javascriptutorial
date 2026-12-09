@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kámen, nůžky, papír – Fáze 3</title>
+    <link rel="stylesheet" href="kamennuzkypapir.css">
+    <!-- Připojení JavaScriptu (defer zajistí spuštění až po načtení HTML) -->
+    <script src="kamennuzkypapir.js" defer></script>
+</head>
+<body>
+    <h1>Kámen, nůžky, papír</h1>
+
+    <!-- Kliknutí na tlačítko zavolá funkci playGame s volbou hráče -->
+    <button class="game-button" onclick="playGame('kamen')">
+        <img src="img/kamen.png" alt="Kámen" class="game-img">
+    </button>
+    <button class="game-button" onclick="playGame('nuzky')">
+        <img src="img/nuzky.png" alt="Nůžky" class="game-img">
+    </button>
+    <button class="game-button" onclick="playGame('papir')">
+        <img src="img/papir.png" alt="Papír" class="game-img">
+    </button>
+
+    <p class="jak-jsi-dopadl">Klikni na kámen, nůžky nebo papír!</p>
+    <p class="co-bylo-tazeno"></p>
+    <p class="vysledky"></p>
+    <p>----------------------------------------</p>
+</body>
+</html>

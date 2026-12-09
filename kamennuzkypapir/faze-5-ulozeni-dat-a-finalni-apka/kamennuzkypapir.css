@@ -1,0 +1,52 @@
+/* Celkový vzhled stránky – tmavé pozadí a bílý, dobře čitelný text */
+body {
+    background-color: black;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* Kulatá tlačítka pro kámen, nůžky a papír */
+.game-button {
+    background-color: transparent;
+    border: 3px solid white;
+    border-radius: 100px;
+    width: 200px;
+    height: 200px;
+    cursor: pointer;
+    margin: 10px;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+/* Jemný efekt při najetí myší na tlačítko */
+.game-button:hover {
+    background-color: #222;
+    transform: scale(1.05);
+}
+
+/* Velikost obrázků uvnitř tlačítek */
+.game-button img {
+    height: 190px;
+}
+
+/* Velikost a barva odstavců s výsledky */
+p {
+    font-size: xx-large;
+    color: white;
+}
+
+/* Tlačítko pro reset skóre sladěné s tmavým vzhledem hry */
+.reset-button {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-size: large;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.reset-button:hover {
+    background-color: white;
+    color: black;
+}
