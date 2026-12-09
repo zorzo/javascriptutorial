@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interaktivní goniometrické funkce</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="math.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-title">
+            <h1>Interaktivní goniometrické funkce</h1>
+            <p class="subtitle">Jednotková kružnice, průběhy funkcí, transformace a procvičování</p>
+        </div>
+        <nav class="tabs" aria-label="Režimy aplikace">
+            <button type="button" class="tab-btn active" data-tab="circle">Jednotková kružnice &amp; grafy</button>
+            <button type="button" class="tab-btn" data-tab="transform">Transformace grafu</button>
+            <button type="button" class="tab-btn" data-tab="quiz">Procvičování (Kvíz)</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- ZÁLOŽKA 1: JEDNOTKOVÁ KRUŽNICE & GRAFY -->
+        <section id="tab-circle" class="tab-panel active">
+            <div class="panel controls-panel">
+                <div class="controls-top">
+                    <div class="angle-readout">
+                        <label for="angle-slider" class="readout-label">Úhel α:</label>
+                        <span id="angle-deg-display" class="badge-strong">45.0°</span>
+                        <span id="angle-rad-display" class="badge-muted">0.785 rad (π/4)</span>
+                        <span id="quadrant-display" class="badge-quad">Kvadrant: I.</span>
+                    </div>
+
+                    <div class="playback-controls">
+                        <button type="button" id="btn-animate" class="btn-primary">Spustit animaci</button>
+                        <label class="inline-control" for="speed-slider">
+                            Rychlost:
+                            <input type="range" id="speed-slider" min="10" max="120" step="5" value="40">
+                        </label>
+                        <label class="inline-control checkbox-label" for="snap-toggle">
+                            <input type="checkbox" id="snap-toggle" checked>
+                            Přichytávat významné úhly
+                        </label>
+                        <label class="inline-control" for="unit-toggle">
+                            Osa X:
+                            <select id="unit-toggle">
+                                <option value="deg" selected>Stupně (°)</option>
+                                <option value="rad">Radiány (π)</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <input type="range" id="angle-slider" class="full-slider" min="0" max="360" step="0.5" value="45">
+
+                <div class="quick-angles" aria-label="Rychlá volba významného úhlu">
+                    <button type="button" class="angle-chip" data-angle="0">0°</button>
+                    <button type="button" class="angle-chip" data-angle="30">30°</button>
+                    <button type="button" class="angle-chip" data-angle="45">45°</button>
+                    <button type="button" class="angle-chip" data-angle="60">60°</button>
+                    <button type="button" class="angle-chip" data-angle="90">90°</button>
+                    <button type="button" class="angle-chip" data-angle="120">120°</button>
+                    <button type="button" class="angle-chip" data-angle="135">135°</button>
+                    <button type="button" class="angle-chip" data-angle="150">150°</button>
+                    <button type="button" class="angle-chip" data-angle="180">180°</button>
+                    <button type="button" class="angle-chip" data-angle="270">270°</button>
+                    <button type="button" class="angle-chip" data-angle="360">360°</button>
+                </div>
+
+                <div class="fn-toggles">
+                    <span class="toggles-title">Zobrazené funkce:</span>
+                    <label class="fn-pill fn-sin">
+                        <input type="checkbox" id="toggle-sin" checked>
+                        <span>sin(α)</span>
+                    </label>
+                    <label class="fn-pill fn-cos">
+                        <input type="checkbox" id="toggle-cos" checked>
+                        <span>cos(α)</span>
+                    </label>
+                    <label class="fn-pill fn-tan">
+                        <input type="checkbox" id="toggle-tan" checked>
+                        <span>tan(α)</span>
+                    </label>
+                    <label class="fn-pill fn-cot">
+                        <input type="checkbox" id="toggle-cot">
+                        <span>cot(α)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="visual-grid">
+                <div class="panel canvas-card">
+                    <div class="canvas-header">
+                        <h2>Jednotková kružnice (r = 1)</h2>
+                        <span class="hint">Táhni bod P po kružnici</span>
+                    </div>
+                    <div class="canvas-wrap square-wrap">
+                        <canvas id="unit-circle-canvas"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel canvas-card">
+                    <div class="canvas-header">
+                        <h2>Průběh funkcí na intervalu [0°, 360°]</h2>
+                        <span class="hint">Táhni svislou čáru úhlu v grafu</span>
+                    </div>
+                    <div class="canvas-wrap wide-wrap">
+                        <canvas id="wave-graph-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card card-sin">
+                    <div class="value-name">sin(α) <small>svislá souřadnice y</small></div>
+                    <div id="val-sin" class="value-num">0.707</div>
+                    <div id="exact-sin" class="value-exact">Přesně: √2/2</div>
+                </div>
+                <div class="value-card card-cos">
+                    <div class="value-name">cos(α) <small>vodorovná souřadnice x</small></div>
+                    <div id="val-cos" class="value-num">0.707</div>
+                    <div id="exact-cos" class="value-exact">Přesně: √2/2</div>
+                </div>
+                <div class="value-card card-tan">
+                    <div class="value-name">tan(α) <small>sin α / cos α</small></div>
+                    <div id="val-tan" class="value-num">1.000</div>
+                    <div id="exact-tan" class="value-exact">Přesně: 1</div>
+                </div>
+                <div class="value-card card-cot">
+                    <div class="value-name">cot(α) <small>cos α / sin α</small></div>
+                    <div id="val-cot" class="value-num">1.000</div>
+                    <div id="exact-cot" class="value-exact">Přesně: 1</div>
+                </div>
+            </div>
+
+            <div class="panel identity-bar">
+                <span class="identity-label">Pythagorova goniometrická identita:</span>
+                <code id="identity-display">sin²(45°) + cos²(45°) = 0.500 + 0.500 = 1.000</code>
+            </div>
+        </section>
+
+        <!-- ZÁLOŽKA 2: TRANSFORMACE GRAFU -->
+        <section id="tab-transform" class="tab-panel">
+            <div class="panel controls-panel">
+                <div class="transform-header">
+                    <div>
+                        <div class="formula-box">
+                            <span class="formula-label">Aktuální předpis:</span>
+                            <code id="transform-formula">y = 1.0 · sin(1.00 · x)</code>
+                        </div>
+                        <p id="transform-info" class="transform-info">Perioda: 360° (2π) | Obor hodnot: [-1.00, 1.00]</p>
+                    </div>
+                    <div class="transform-actions">
+                        <label class="inline-control" for="transform-fn">
+                            Funkce:
+                            <select id="transform-fn">
+                                <option value="sin" selected>sin(x)</option>
+                                <option value="cos">cos(x)</option>
+                                <option value="tan">tan(x)</option>
+                            </select>
+                        </label>
+                        <button type="button" id="btn-reset-transform" class="btn-secondary">Obnovit výchozí</button>
+                    </div>
+                </div>
+
+                <div class="params-grid">
+                    <div class="param-card">
+                        <div class="param-head">
+                            <label for="param-a"><strong>A</strong> – Amplituda (svislé roztažení)</label>
+                            <span id="val-a" class="param-val">1.0</span>
+                        </div>
+                        <input type="range" id="param-a" min="-3" max="3" step="0.1" value="1">
+                    </div>
+
+                    <div class="param-card">
+                        <div class="param-head">
+                            <label for="param-b"><strong>B</strong> – Frekvence (změna periody)</label>
+                            <span id="val-b" class="param-val">1.00</span>
+                        </div>
+                        <input type="range" id="param-b" min="0.25" max="4" step="0.25" value="1">
+                    </div>
+
+                    <div class="param-card">
+                        <div class="param-head">
+                            <label for="param-c"><strong>C</strong> – Fázový posun (vodorovně)</label>
+                            <span id="val-c" class="param-val">0°</span>
+                        </div>
+                        <input type="range" id="param-c" min="-180" max="180" step="15" value="0">
+                    </div>
+
+                    <div class="param-card">
+                        <div class="param-head">
+                            <label for="param-d"><strong>D</strong> – Svislý posun</label>
+                            <span id="val-d" class="param-val">0.00</span>
+                        </div>
+                        <input type="range" id="param-d" min="-2" max="2" step="0.25" value="0">
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel canvas-card">
+                <div class="canvas-header">
+                    <h2>Porovnání základní a transformované funkce (x ∈ [-2π, 2π])</h2>
+                    <span class="hint">Čárkovaně = základní funkce, plně = transformovaná</span>
+                </div>
+                <div class="canvas-wrap transform-wrap">
+                    <canvas id="transform-canvas"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ZÁLOŽKA 3: PROCVIČOVÁNÍ (KVÍZ) -->
+        <section id="tab-quiz" class="tab-panel">
+            <div class="panel quiz-panel">
+                <div class="quiz-stats">
+                    <span id="quiz-score" class="badge-strong">Skóre: 0 / 0</span>
+                    <span id="quiz-streak" class="badge-quad">Série: 0</span>
+                </div>
+
+                <h2 id="quiz-question" class="quiz-question">Načítám otázku...</h2>
+
+                <div id="quiz-options" class="quiz-options"></div>
+
+                <div id="quiz-feedback" class="quiz-feedback"></div>
+
+                <div class="quiz-actions">
+                    <button type="button" id="btn-quiz-show-circle" class="btn-secondary hidden">Ukázat úhel na kružnici</button>
+                    <button type="button" id="btn-quiz-next" class="btn-primary">Další otázka</button>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
