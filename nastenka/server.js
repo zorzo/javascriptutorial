@@ -18,8 +18,18 @@ function posliJson(res, status, data) {
 
 // Vytvoření HTTP serveru: pro každý příchozí HTTP požadavek (Request) připraví odpověď (Response)
 const server = http.createServer((req, res) => {
+    // Odřízneme případné parametry za otazníkem (např. "/?" po odeslání formuláře -> "/")
+    const cesta = req.url.split('?')[0];
+
+    // Prohlížeč si automaticky říká o ikonku záložky – vrátíme 204 (bez obsahu), ať v konzoli není chyba 404
+    if (req.method === 'GET' && cesta === '/favicon.ico') {
+        res.writeHead(204);
+        res.end();
+        return;
+    }
+
     // 1) GET / -> pošleme prohlížeči samotnou HTML stránku (Frontend)
-    if (req.method === 'GET' && req.url === '/') {
+    if (req.method === 'GET' && cesta === '/') {
         const htmlCesta = path.join(__dirname, 'index.html');
         fs.readFile(htmlCesta, 'utf8', (err, obsah) => {
             if (err) {
@@ -33,14 +43,29 @@ const server = http.createServer((req, res) => {
         return;
     }
 
+    // 1b) GET /style.css -> pošleme prohlížeči soubor se styly (CSS)
+    if (req.method === 'GET' && cesta === '/style.css') {
+        const cssCesta = path.join(__dirname, 'style.css');
+        fs.readFile(cssCesta, 'utf8', (err, obsah) => {
+            if (err) {
+                res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+                res.end('Chyba serveru při čtení style.css');
+                return;
+            }
+            res.writeHead(200, { 'Content-Type': 'text/css; charset=utf-8' });
+            res.end(obsah);
+        });
+        return;
+    }
+
     // 2) GET /vzkazy -> pošleme seznam všech vzkazů jako text ve formátu JSON
-    if (req.method === 'GET' && req.url === '/vzkazy') {
+    if (req.method === 'GET' && cesta === '/vzkazy') {
         posliJson(res, 200, vzkazy);
         return;
     }
 
     // 3) POST /vzkazy -> přijmeme nový vzkaz z prohlížeče a uložíme ho do paměti serveru
-    if (req.method === 'POST' && req.url === '/vzkazy') {
+    if (req.method === 'POST' && cesta === '/vzkazy') {
         let telo = '';
         let prilisVelke = false;
 

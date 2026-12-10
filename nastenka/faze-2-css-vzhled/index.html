@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Společná nástěnka – Fáze 2</title>
+    <!-- Připojení souboru se styly (CSS) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Společná nástěnka vzkazů</h1>
+
+    <form id="formular">
+        <input id="autor" type="text" placeholder="Tvoje jméno" maxlength="30">
+        <input id="text" type="text" placeholder="Napiš vzkaz..." maxlength="200" required>
+        <button type="submit">Odeslat</button>
+    </form>
+
+    <button type="button" id="obnovit">Obnovit vzkazy</button>
+
+    <!-- Odstavec pro případné chybové nebo stavové hlášky -->
+    <p id="stav"></p>
+
+    <ul id="seznam">
+        <li><strong>Server: </strong>Vítejte na společné nástěnce!</li>
+        <li><strong>Anna: </strong>Ahoj, zkouším první verzi nástěnky!</li>
+    </ul>
+</body>
+</html>

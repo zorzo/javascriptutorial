@@ -25,8 +25,21 @@ Co nejjednodušší výuková aplikace bez externích knihoven (`npm install`) a
 
 | Část | Soubor | Co má na starosti |
 | --- | --- | --- |
-| **Frontend** | [`index.html`](index.html) | Vzhled stránky, textová pole, tlačítka a volání `fetch()` z prohlížeče. |
-| **Backend** | [`server.js`](server.js) | Společná paměť (`vzkazy`), kontrola vstupu a odpovídání na HTTP požadavky (`GET /`, `GET /vzkazy`, `POST /vzkazy`). |
+| **Frontend** | [`index.html`](index.html) | Struktura stránky, textová pole, tlačítka a volání `fetch()` z prohlížeče. |
+| **Styly (Frontend)** | [`style.css`](style.css) | Vzhled formuláře, tlačítek a kartiček se vzkazy. |
+| **Backend** | [`server.js`](server.js) | Společná paměť (`vzkazy`), kontrola vstupu a odpovídání na HTTP požadavky (`GET /`, `GET /style.css`, `GET /vzkazy`, `POST /vzkazy`). |
+
+## Vývoj v 5 fázích (pro tutoriál)
+
+Každá fáze je uložená v samostatné složce a dá se spustit nezávisle na ostatních:
+
+| Fáze | Složka | Co je nového | Jak spustit |
+| --- | --- | --- | --- |
+| 1 | [`faze-1-html-kostra/`](faze-1-html-kostra/) | Čistá HTML kostra v jediném souboru a ukázkové `<li>` | Otevřít `index.html` v prohlížeči |
+| 2 | [`faze-2-css-vzhled/`](faze-2-css-vzhled/) | Oddělené styly v `style.css` | Otevřít `index.html` v prohlížeči |
+| 3 | [`faze-3-prvni-server/`](faze-3-prvni-server/) | První Node.js server (`GET /` a `GET /style.css` + log v terminálu) | `cd faze-3-prvni-server && node server.js` |
+| 4 | [`faze-4-cteni-vzkazu-get/`](faze-4-cteni-vzkazu-get/) | Paměť serveru, `GET /vzkazy` (JSON) a `fetch()` z prohlížeče | `cd faze-4-cteni-vzkazu-get && node server.js` |
+| 5 | [`faze-5-odesilani-vzkazu-post/`](faze-5-odesilani-vzkazu-post/) | Odesílání nových vzkazů přes `POST /vzkazy` + validace | `cd faze-5-odesilani-vzkazu-post && node server.js` |
 
 ## Jak aplikaci spustit
 

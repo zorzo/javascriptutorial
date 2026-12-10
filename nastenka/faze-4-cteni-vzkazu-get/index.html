@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Společná nástěnka – Fáze 4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Společná nástěnka vzkazů</h1>
+
+    <form id="formular">
+        <input id="autor" type="text" placeholder="Tvoje jméno" maxlength="30">
+        <input id="text" type="text" placeholder="Napiš vzkaz..." maxlength="200" required>
+        <button type="submit">Odeslat</button>
+    </form>
+
+    <button type="button" id="obnovit">Obnovit vzkazy</button>
+
+    <p id="stav"></p>
+    <!-- Seznam už je prázdný – naplní ho JavaScript daty ze serveru -->
+    <ul id="seznam"></ul>
+
+    <script>
+        const formular = document.getElementById('formular');
+        const tlacitkoObnovit = document.getElementById('obnovit');
+        const stavEl = document.getElementById('stav');
+        const seznamEl = document.getElementById('seznam');
+
+        // Bezpečné vykreslení vzkazů do HTML bez použití innerHTML (ochrana proti XSS)
+        function zobrazVzkazy(vzkazy) {
+            seznamEl.textContent = '';
+
+            for (const vzkaz of vzkazy) {
+                const polozka = document.createElement('li');
+                const jmeno = document.createElement('strong');
+                jmeno.textContent = vzkaz.autor + ': ';
+
+                const obsah = document.createTextNode(vzkaz.text);
+                polozka.appendChild(jmeno);
+                polozka.appendChild(obsah);
+                seznamEl.appendChild(polozka);
+            }
+        }
+
+        // Požadavek na BACKEND: stáhneme aktuální seznam vzkazů (GET /vzkazy)
+        async function nactiVzkazy() {
+            stavEl.textContent = '';
+            try {
+                const odpoved = await fetch('/vzkazy');
+                if (!odpoved.ok) {
+                    throw new Error('Nepodařilo se načíst vzkazy.');
+                }
+                const vzkazy = await odpoved.json();
+                zobrazVzkazy(vzkazy);
+            } catch (chyba) {
+                stavEl.textContent = chyba.message;
+            }
+        }
+
+        // Zatím jen zabráníme znovunačtení stránky po kliknutí na Odeslat
+        formular.addEventListener('submit', (event) => {
+            event.preventDefault();
+            stavEl.textContent = 'Odesílání nových vzkazů naprogramujeme ve Fázi 5!';
+        });
+
+        tlacitkoObnovit.addEventListener('click', nactiVzkazy);
+
+        // Hned po otevření stránky si prohlížeč vyžádá vzkazy ze serveru
+        nactiVzkazy();
+    </script>
+</body>
+</html>

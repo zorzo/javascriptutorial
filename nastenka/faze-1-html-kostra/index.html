@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <!-- Základní nastavení stránky (české znaky a mobilní obrazovky) -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Název stránky v záložce prohlížeče -->
+    <title>Společná nástěnka – Fáze 1</title>
+</head>
+<body>
+    <!-- Hlavní nadpis -->
+    <h1>Společná nástěnka vzkazů</h1>
+
+    <!-- Formulář se dvěma textovými poli a tlačítkem pro odeslání -->
+    <form id="formular">
+        <input id="autor" type="text" placeholder="Tvoje jméno" maxlength="30">
+        <input id="text" type="text" placeholder="Napiš vzkaz..." maxlength="200" required>
+        <button type="submit">Odeslat</button>
+    </form>
+
+    <!-- Tlačítko pro budoucí načtení nových vzkazů ze serveru -->
+    <button type="button" id="obnovit">Obnovit vzkazy</button>
+
+    <!-- Seznam vzkazů (zatím jen ukázkové řádky napsané napevno v HTML) -->
+    <ul id="seznam">
+        <li><strong>Server: </strong>Vítejte na společné nástěnce!</li>
+        <li><strong>Anna: </strong>Ahoj, zkouším první verzi nástěnky!</li>
+    </ul>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Společná nástěnka – Fáze 5</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Společná nástěnka vzkazů</h1>
+
+    <form id="formular">
+        <input id="autor" type="text" placeholder="Tvoje jméno" maxlength="30">
+        <input id="text" type="text" placeholder="Napiš vzkaz..." maxlength="200" required>
+        <button type="submit">Odeslat</button>
+    </form>
+
+    <!-- Ruční tlačítko pro načtení novinek, aby v záložce Network byl vidět každý dotaz na server -->
+    <button type="button" id="obnovit">Obnovit vzkazy</button>
+
+    <p id="stav"></p>
+    <ul id="seznam"></ul>
+
+    <script>
+        const formular = document.getElementById('formular');
+        const vstupAutor = document.getElementById('autor');
+        const vstupText = document.getElementById('text');
+        const tlacitkoObnovit = document.getElementById('obnovit');
+        const stavEl = document.getElementById('stav');
+        const seznamEl = document.getElementById('seznam');
+
+        // Bezpečné vykreslení vzkazů do HTML bez použití innerHTML (ochrana proti XSS)
+        function zobrazVzkazy(vzkazy) {
+            seznamEl.textContent = '';
+
+            for (const vzkaz of vzkazy) {
+                const polozka = document.createElement('li');
+                const jmeno = document.createElement('strong');
+                jmeno.textContent = vzkaz.autor + ': ';
+
+                const obsah = document.createTextNode(vzkaz.text);
+                polozka.appendChild(jmeno);
+                polozka.appendChild(obsah);
+                seznamEl.appendChild(polozka);
+            }
+        }
+
+        // Požadavek na BACKEND: stáhneme aktuální seznam vzkazů (GET /vzkazy)
+        async function nactiVzkazy() {
+            stavEl.textContent = '';
+            try {
+                const odpoved = await fetch('/vzkazy');
+                if (!odpoved.ok) {
+                    throw new Error('Nepodařilo se načíst vzkazy.');
+                }
+                const vzkazy = await odpoved.json();
+                zobrazVzkazy(vzkazy);
+            } catch (chyba) {
+                stavEl.textContent = chyba.message;
+            }
+        }
+
+        // Požadavek na BACKEND: pošleme nový vzkaz jako JSON na server (POST /vzkazy)
+        async function odesliVzkaz(event) {
+            event.preventDefault();
+            stavEl.textContent = '';
+
+            const autor = vstupAutor.value.trim();
+            const text = vstupText.value.trim();
+            if (!text) return;
+
+            try {
+                const odpoved = await fetch('/vzkazy', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ autor, text })
+                });
+
+                const data = await odpoved.json();
+                if (!odpoved.ok) {
+                    throw new Error(data.chyba || 'Chyba při odesílání.');
+                }
+
+                vstupText.value = '';
+                zobrazVzkazy(data);
+            } catch (chyba) {
+                stavEl.textContent = chyba.message;
+            }
+        }
+
+        formular.addEventListener('submit', odesliVzkaz);
+        tlacitkoObnovit.addEventListener('click', nactiVzkazy);
+
+        // Hned po otevření stránky si prohlížeč vyžádá vzkazy ze serveru
+        nactiVzkazy();
+    </script>
+</body>
+</html>
